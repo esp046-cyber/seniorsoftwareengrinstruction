@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior Software Engineer Guide 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #e0e0e0;
+            padding: 1%;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 100%;
+            background: rgba(20, 20, 40, 0.95);
+            border: 2px solid #00d4ff;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        
+        header {
+            background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+            padding: 15px 1%;
+            border-bottom: 3px solid #00d4ff;
+        }
+        
+        h1 {
+            font-size: 1.1em;
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 0.75em;
+            color: #ffa500;
+            margin-top: 5px;
+        }
+
+        .overall-progress {
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid #00d4ff;
+            padding: 10px 1%;
+            margin: 10px 1%;
+            border-radius: 6px;
+        }
+
+        .overall-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.3em;
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.7em;
+            color: #888;
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            padding: 10px 1%;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: 2px solid #00d4ff;
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+            border-radius: 5px;
+            font-size: 0.8em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Courier New', monospace;
+        }
+
+        .btn:hover {
+            background: rgba(0, 212, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .content {
+            padding: 1%;
+        }
+        
+        .responsibility {
+            background: rgba(30, 30, 50, 0.8);
+            border-left: 4px solid #00d4ff;
+            padding: 12px 1%;
+            margin: 8px 0;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .responsibility.collapsed .task-content {
+            display: none;
+        }
+
+        .responsibility.collapsed {
+            cursor: pointer;
+        }
+        
+        .responsibility:hover {
+            background: rgba(40, 40, 60, 0.9);
+            border-left-color: #ffa500;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .task-header-left {
+            flex: 1;
+        }
+
+        .collapse-icon {
+            font-size: 1.2em;
+            color: #00d4ff;
+            transition: transform 0.3s ease;
+        }
+
+        .responsibility.collapsed .collapse-icon {
+            transform: rotate(-90deg);
+        }
+        
+        .difficulty {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.7em;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        
+        .level-6 { background: #ff4444; color: #fff; }
+        .level-5 { background: #ff6b35; color: #fff; }
+        .level-4 { background: #ffa500; color: #000; }
+        .level-3 { background: #ffcc00; color: #000; }
+        .level-2 { background: #90ee90; color: #000; }
+        .level-1 { background: #4caf50; color: #fff; }
+        
+        .task-title {
+            font-size: 0.95em;
+            color: #00d4ff;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .task-content {
+            margin-top: 10px;
+        }
+        
+        .task-desc {
+            font-size: 0.85em;
+            color: #c0c0c0;
+            line-height: 1.5;
+        }
+
+        .status-selector {
+            display: flex;
+            gap: 8px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .status-btn {
+            padding: 6px 12px;
+            border: 2px solid #555;
+            background: rgba(50, 50, 70, 0.5);
+            color: #888;
+            border-radius: 4px;
+            font-size: 0.75em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .status-btn.active {
+            border-color: #00d4ff;
+            color: #00d4ff;
+            background: rgba(0, 212, 255, 0.2);
+        }
+
+        .status-btn.learning.active {
+            border-color: #ffcc00;
+            color: #ffcc00;
+            background: rgba(255, 204, 0, 0.2);
+        }
+
+        .status-btn.practicing.active {
+            border-color: #ffa500;
+            color: #ffa500;
+            background: rgba(255, 165, 0, 0.2);
+        }
+
+        .status-btn.mastered.active {
+            border-color: #4caf50;
+            color: #4caf50;
+            background: rgba(76, 175, 80, 0.2);
+        }
+        
+        .tips {
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid #00d4ff;
+            padding: 8px 1%;
+            margin-top: 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+        }
+        
+        .tips-title {
+            color: #00d4ff;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .notes-section {
+            margin-top: 10px;
+            background: rgba(255, 165, 0, 0.1);
+            border: 1px solid #ffa500;
+            border-radius: 4px;
+            padding: 8px 1%;
+        }
+
+        .notes-header {
+            color: #ffa500;
+            font-weight: bold;
+            font-size: 0.8em;
+            margin-bottom: 5px;
+        }
+
+        .notes-textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #ffa500;
+            color: #e0e0e0;
+            padding: 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8em;
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .journal-section {
+            background: rgba(76, 175, 80, 0.1);
+            border: 2px solid #4caf50;
+            padding: 10px 1%;
+            margin: 10px 1%;
+            border-radius: 6px;
+        }
+
+        .journal-header {
+            color: #4caf50;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+
+        .journal-entry {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid #4caf50;
+            padding: 8px;
+            margin: 8px 0;
+            border-radius: 3px;
+            font-size: 0.8em;
+        }
+
+        .journal-date {
+            color: #4caf50;
+            font-size: 0.7em;
+            margin-bottom: 5px;
+        }
+
+        .journal-text {
+            color: #c0c0c0;
+        }
+
+        .journal-input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #4caf50;
+            color: #e0e0e0;
+            padding: 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8em;
+            resize: vertical;
+            min-height: 80px;
+            margin-bottom: 8px;
+        }
+
+        .journal-btn {
+            padding: 6px 12px;
+            border: 2px solid #4caf50;
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+            border-radius: 4px;
+            font-size: 0.75em;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .tech-stack {
+            background: rgba(255, 165, 0, 0.1);
+            border: 1px solid #ffa500;
+            padding: 8px 1%;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        
+        .tech-label {
+            color: #ffa500;
+            font-weight: bold;
+            font-size: 0.8em;
+        }
+        
+        .tech-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 5px;
+        }
+        
+        .tech-item {
+            background: rgba(255, 165, 0, 0.2);
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 0.75em;
+            border: 1px solid #ffa500;
+        }
+        
+        footer {
+            background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+            padding: 12px 1%;
+            text-align: center;
+            border-top: 3px solid #00d4ff;
+            font-size: 0.75em;
+            color: #888;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff4444, #ffa500, #4caf50);
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🇵🇭 Senior Software Engineer Guide 2026</h1>
+            <div class="subtitle">Filipino Tech Excellence | Hardest to Easiest Tasks</div>
+        </header>
+
+        <div class="overall-progress">
+            <div style="color: #00d4ff; font-weight: bold; font-size: 0.85em;">📊 Your Overall Progress</div>
+            <div class="overall-stats">
+                <div class="stat">
+                    <div class="stat-value" id="learningCount">0</div>
+                    <div class="stat-label">Learning</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="practicingCount">0</div>
+                    <div class="stat-label">Practicing</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="masteredCount">0</div>
+                    <div class="stat-label">Mastered</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value" id="completionPercent">0%</div>
+                    <div class="stat-label">Completion</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" onclick="expandAll()">▼ Expand All</button>
+            <button class="btn" onclick="collapseAll()">▲ Collapse All</button>
+            <button class="btn" onclick="resetProgress()">↺ Reset Progress</button>
+            <button class="btn" onclick="exportData()">💾 Export Data</button>
+        </div>
+        
+        <div class="content">
+            <div class="tech-stack">
+                <div class="tech-label">PRIMARY TECH STACK:</div>
+                <div class="tech-items">
+                    <span class="tech-item">JAVA</span>
+                    <span class="tech-item">XSL</span>
+                    <span class="tech-item">Agile/Scrum</span>
+                    <span class="tech-item">Design Patterns</span>
+                </div>
+            </div>
+
+            <div class="responsibility" data-task="1">
+                <div class="task-header" onclick="toggleTask(1)">
+                    <div class="task-header-left">
+                        <span class="difficulty level-6">Level 6 - Hardest</span>
+                        <div class="task-title">1. Innovative Design/Analysis & Creative Solutions to Grow Business</div>
+                    </div>
+                    <span class="collapse-icon">▼</span>
+                </div>
+                <div class="task-content">
+                    <div class="task-desc">
+                        Drive innovation through architectural design, system analysis, and creative problem-solving that directly impacts business growth. Requires deep technical expertise, business acumen, and visionary thinking.
+                    </div>
+                    <div class="status-selector">
+                        <button class="status-btn" onclick="setStatus(1, 'none')">Not Started</button>
+                        <button class="status-btn learning" onclick="setStatus(1, 'learning')">📚 Learning</button>
+                        <button class="status-btn practicing" onclick="setStatus(1, 'practicing')">💻 Practicing</button>
+                        <button class="status-btn mastered" onclick="setStatus(1, 'mastered')">✓ Mastered</button>
+                    </div>
+                    <div class="tips">
+                        <div class="tips-title">💡 Key Strategies:</div>
+                        • Conduct market research and competitor analysis<br>
+                        • Propose scalable architectures (microservices, cloud-native)<br>
+                        • Use design thinking workshops to ideate solutions<br>
+                        • Create business cases with ROI projections<br>
+                        • Stay updated on emerging technologies (AI/ML, blockchain)
+                    </div>
+                    <div class="notes-section">
+                        <div class="notes-header">📝 Your Notes:</div>
+                        <textarea class="notes-textarea" id="notes-1" placeholder="Add your personal notes here..." onchange="saveNotes(1)"></textarea>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+                </div>
+            </div>
+
+            <div class="responsibility" data-task="2">
+                <div class="task-header" onclick="toggleTask(2)">
+                    <div class="task-header-left">
+                        <span class="difficulty level-5">Level 5 - Very Hard</span>
+                        <div class="task-title">2. Collaborate with Tech Leads on Design Strategy</div>
+                    </div>
+                    <span class="collapse-icon">▼</span>
+                </div>
+                <div class="task-content">
+                    <div class="task-desc">
+                        Partner with technical leadership to shape system architecture, technology roadmaps, and strategic technical decisions. Requires strong communication and consensus-building skills.
+                    </div>
+                    <div class="status-selector">
+                        <button class="status-btn" onclick="setStatus(2, 'none')">Not Started</button>
+                        <button class="status-btn learning" onclick="setStatus(2, 'learning')">📚 Learning</button>
+                        <button class="status-btn practicing" onclick="setStatus(2, 'practicing')">💻 Practicing</button>
+                        <button class="status-btn mastered" onclick="setStatus(2, 'mastered')">✓ Mastered</button>
+                    </div>
+                    <div class="tips">
+                        <div class="tips-title">💡 Key Strategies:</div>
+                        • Prepare architecture diagrams (C4 model, UML)<br>
+                        • Use ADRs (Architecture Decision Records)<br>
+                        • Facilitate design review meetings<br>
+                        • Balance technical debt vs new features<br>
+                        • Document decisions in Confluence/Wiki
+                    </div>
+                    <div class="notes-section">
+                        <div class="notes-header">📝 Your Notes:</div>
+                        <textarea class="notes-textarea" id="notes-2" placeholder="Add your personal notes here..." onchange="saveNotes(2)"></textarea>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 83%;"></div></div>
+                </div>
+            </div>
+
+            <div class="responsibility" data-task="3">
+                <div class="task-header" onclick="toggleTask(3)">
+                    <div class="task-header-left">
+                        <span class="difficulty level-4">Level 4 - Hard</span>
+                        <div class="task-title">3. Develop Core Changes Using JAVA and XSL</div>
+                    </div>
+                    <span class="collapse-icon">▼</span>
+                </div>
+                <div class="task-content">
+                    <div class="task-desc">
+                        Implement critical system modifications and new features using Java and XSL. Requires expert-level coding skills, understanding of legacy systems, and ability to work with complex transformations.
+                    </div>
+                    <div class="status-selector">
+                        <button class="status-btn" onclick="setStatus(3, 'none')">Not Started</button>
+                        <button class="status-btn learning" onclick="setStatus(3, 'learning')">📚 Learning</button>
+                        <button class="status-btn practicing" onclick="setStatus(3, 'practicing')">💻 Practicing</button>
+                        <button class="status-btn mastered" onclick="setStatus(3, 'mastered')">✓ Mastered</button>
+                    </div>
+                    <div class="tips">
+                        <div class="tips-title">💡 Key Strategies:</div>
+                        • Master Java 17+ features (records, sealed classes)<br>
+                        • Understand XSLT 2.0/3.0 for complex transformations<br>
+                        • Write unit tests (JUnit 5, Mockito)<br>
+                        • Use design patterns (Factory, Strategy, Observer)<br>
+                        • Profile performance (JProfiler, VisualVM)
+                    </div>
+                    <div class="notes-section">
+                        <div class="notes-header">📝 Your Notes:</div>
+                        <textarea class="notes-textarea" id="notes-3" placeholder="Add your personal notes here..." onchange="saveNotes(3)"></textarea>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 67%;"></div></div>
+                </div>
+            </div>
+
+            <div class="responsibility" data-task="4">
+                <div class="task-header" onclick="toggleTask(4)">
+                    <div class="task-header-left">
+                        <span class="difficulty level-3">Level 3 - Moderate</span>
+                        <div class="task-title">4. Present Enhancements to Team</div>
+                    </div>
+                    <span class="collapse-icon">▼</span>
+                </div>
+                <div class="task-content">
+                    <div class="task-desc">
+                        Effectively communicate technical solutions, feature demonstrations, and architectural improvements to the development team and stakeholders. Requires presentation skills and ability to simplify complex concepts.
+                    </div>
+                    <div class="status-selector">
+                        <button class="status-btn" onclick="setStatus(4, 'none')">Not Started</button>
+                        <button class="status-btn learning" onclick="setStatus(4, 'learning')">📚 Learning</button>
+                        <button class="status-btn practicing" onclick="setStatus(4, 'practicing')">💻 Practicing</button>
+                        <button class="status-btn mastered" onclick="setStatus(4, 'mastered')">✓ Mastered</button>
+                    </div>
+                    <div class="tips">
+                        <div class="tips-title">💡 Key Strategies:</div>
+                        • Use visual aids (slides, diagrams, demos)<br>
+                        • Practice the "What, Why, How" structure<br>
+                        • Prepare for Q&A session<br>
+                        • Record sessions for documentation<br>
+                        • Gather feedback using surveys
+                    </div>
+                    <div class="notes-section">
+                        <div class="notes-header">📝 Your Notes:</div>
+                        <textarea class="notes-textarea" id="notes-4" placeholder="Add your personal notes here..." onchange="saveNotes(4)"></textarea>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 50%;"></div></div>
+                </div>
+            </div>
+
+            <div class="responsibility" data-task="5">
+                <div class="task-header" onclick="toggleTask(5)">
+                    <div class="task-header-left">
+                        <span class="difficulty level-2">Level 2 - Easy</span>
+                        <div class="task-title">5. Deliver Code Per Sprint Commitments</div>
+                    </div>
+                    <span class="collapse-icon">▼</span>
+                </div>
+                <div class="task-content">
+                    <div class="task-desc">
+                        Complete assigned user stories and tasks within sprint timeframes. Requires good time management, estimation skills, and consistent delivery cadence.
+                    </div>
+                    <div class="status-selector">
+                        <button class="status-btn" onclick="setStatus(5, 'none')">Not Started</button>
+                        <button class="status-btn learning" onclick="setStatus(5, 'learning')">📚 Learning</button>
+                        <button class="status-btn practicing" onclick="setStatus(5, 'practicing')">💻 Practicing</button>
+                        <button class="status-btn mastered" onclick="setStatus(5, 'mastered')">✓ Mastered</button>
+                    </div>
+                    <div class="tips">
+                        <div class="tips-title">💡 Key Strategies:</div>
+                        • Break tasks into smaller subtasks<br>
+                        • Update JIRA/Azure DevOps daily<br>
+                        • Use story points estimation (Fibonacci)<br>
+                        • Communicate blockers early in standup<br>
+                        • Follow Definition of Done (DoD)
+                    </div>
+                    <div class="notes-section">
+                        <div class="notes-header">📝 Your Notes:</div>
+                        <textarea class="notes-textarea" id="notes-5" placeholder="Add your personal notes here..." onchange="saveNotes(5)"></textarea>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 33%;"></div></div>
+                </div>
+            </div>
+
+            <div class="responsibility" data-task="6">
+                <div class="task-header" onclick="toggleTask(6)">
+                    <div class="task-header-left">
+                        <span class="difficulty level-1">Level 1 - Easiest</span>
+                        <div class="task-title">6. Actively Participate in Discussions, Coding, Testing</div>
+                    </div>
+                    <span class="collapse-icon">▼</span>
+                </div>
+                <div class="task-content">
+                    <div class="task-desc">
+                        Engage in daily standups, code reviews, pair programming, and testing activities. Essential for team collaboration and continuous improvement.
+                    </div>
+                    <div class="status-selector">
+                        <button class="status-btn" onclick="setStatus(6, 'none')">Not Started</button>
+                        <button class="status-btn learning" onclick="setStatus(6, 'learning')">📚 Learning</button>
+                        <button class="status-btn practicing" onclick="setStatus(6, 'practicing')">💻 Practicing</button>
+                        <button class="status-btn mastered" onclick="setStatus(6, 'mastered')">✓ Mastered</button>
+                    </div>
+                    <div class="tips">
+                        <div class="tips-title">💡 Key Strategies:</div>
+                        • Attend all Scrum ceremonies (standup, retro, planning)<br>
+                        • Review PRs within 24 hours<br>
+                        • Share knowledge in team channels (Slack/Teams)<br>
+                        • Write integration and E2E tests<br>
+                        • Mentor junior developers
+                    </div>
+                    <div class="notes-section">
+                        <div class="notes-header">📝 Your Notes:</div>
+                        <textarea class="notes-textarea" id="notes-6" placeholder="Add your personal notes here..." onchange="saveNotes(6)"></textarea>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 17%;"></div></div>
+                </div>
+            </div>
+
+            <div class="journal-section">
+                <div class="journal-header">📔 Learning Journal</div>
+                <textarea class="journal-input" id="journalInput" placeholder="What did you learn today? Any insights or breakthroughs?"></textarea>
+                <button class="journal-btn" onclick="addJournalEntry()">+ Add Entry</button>
+                <div id="journalEntries"></div>
+            </div>
+
+            <div class="tech-stack" style="margin-top: 15px; background: rgba(76, 175, 80, 0.1); border-color: #4caf50;">
+                <div class="tech-label" style="color: #4caf50;">🚀 CAREER GROWTH TIPS:</div>
+                <div class="task-desc" style="margin-top: 8px;">
+                    • Build portfolio projects showcasing JAVA expertise<br>
+                    • Contribute to open-source projects (Apache, Spring)<br>
+                    • Get certifications (Oracle Java SE, AWS Solutions Architect)<br>
+                    • Network in Filipino tech communities (PH DevCon, GeekCamp)<br>
+                    • Blog about your technical learnings (Medium, Dev.to)
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div>⚡ Excellence in Engineering | Mabuhay ang Pinoy Developers 🇵🇭</div>
+            <div style="margin-top: 5px;">© 2026 | Keep Learning, Keep Building</div>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize data structure
+        let taskData = {
+            statuses: {},
+            notes: {},
+            journal: []
+        };
+
+        // Load saved data on page load
+        window.onload = function() {
+            loadData();
+            updateStats();
+            renderJournal();
+        };
+
+        // Load data from memory
+        function loadData() {
+            const saved = sessionStorage.getItem('engineerGuideData');
+            if (saved) {
+                taskData = JSON.parse(saved);
+                // Restore statuses
+                for (let taskId in taskData.statuses) {
+                    restoreStatus(taskId, taskData.statuses[taskId]);
+                }
+                // Restore notes
+                for (let taskId in taskData.notes) {
+                    const textarea = document.getElementById('notes-' + taskId);
+                    if (textarea) textarea.value = taskData.notes[taskId];
+                }
+            }
+        }
+
+        // Save data to memory
+        function saveData() {
+            sessionStorage.setItem('engineerGuideData', JSON.stringify(taskData));
+        }
+
+        // Toggle task expand/collapse
+        function toggleTask(taskId) {
+            const task = document.querySelector(`[data-task="${taskId}"]`);
+            task.classList.toggle('collapsed');
+        }
+
+        // Expand all tasks
+        function expandAll() {
+            document.querySelectorAll('.responsibility').forEach(task => {
+                task.classList.remove('collapsed');
+            });
+        }
+
+        // Collapse all tasks
+        function collapseAll() {
+            document.querySelectorAll('.responsibility').forEach(task => {
+                task.classList.add('collapsed');
+            });
+        }
+
+        // Set task status
+        function setStatus(taskId, status) {
+            const task = document.querySelector(`[data-task="${taskId}"]`);
+            const buttons = task.querySelectorAll('.status-btn');
+            
+            // Remove active from all buttons
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Set active on selected button
+            if (status !== 'none') {
+                const activeBtn = Array.from(buttons).find(btn => 
+                    btn.textContent.toLowerCase().includes(status)
+                );
+                if (activeBtn) activeBtn.classList.add('active');
+                taskData.statuses[taskId] = status;
+            } else {
+                delete taskData.statuses[taskId];
+            }
+            
+            saveData();
+            updateStats();
+        }
+
+        // Restore status from saved data
+        function restoreStatus(taskId, status) {
+            const task = document.querySelector(`[data-task="${taskId}"]`);
+            if (!task) return;
+            
+            const buttons = task.querySelectorAll('.status-btn');
+            const activeBtn = Array.from(buttons).find(btn => 
+                btn.textContent.toLowerCase().includes(status)
+            );
+            if (activeBtn) activeBtn.classList.add('active');
+        }
+
+        // Save notes
+        function saveNotes(taskId) {
+            const textarea = document.getElementById('notes-' + taskId);
+            taskData.notes[taskId] = textarea.value;
+            saveData();
+        }
+
+        // Update statistics
+        function updateStats() {
+            let learning = 0, practicing = 0, mastered = 0;
+            
+            for (let status of Object.values(taskData.statuses)) {
+                if (status === 'learning') learning++;
+                if (status === 'practicing') practicing++;
+                if (status === 'mastered') mastered++;
+            }
+            
+            const total = 6;
+            const completed = learning + practicing + mastered;
+            const percentage = Math.round((completed / total) * 100);
+            
+            document.getElementById('learningCount').textContent = learning;
+            document.getElementById('practicingCount').textContent = practicing;
+            document.getElementById('masteredCount').textContent = mastered;
+            document.getElementById('completionPercent').textContent = percentage + '%';
+        }
+
+        // Add journal entry
+        function addJournalEntry() {
+            const input = document.getElementById('journalInput');
+            const text = input.value.trim();
+            
+            if (!text) {
+                alert('Please write something in your journal entry!');
+                return;
+            }
+            
+            const entry = {
+                date: new Date().toLocaleString('en-PH', { 
+                    dateStyle: 'medium', 
+                    timeStyle: 'short' 
+                }),
+                text: text
+            };
+            
+            taskData.journal.unshift(entry);
+            saveData();
+            renderJournal();
+            input.value = '';
+        }
+
+        // Render journal entries
+        function renderJournal() {
+            const container = document.getElementById('journalEntries');
+            container.innerHTML = '';
+            
+            taskData.journal.forEach((entry, index) => {
+                const entryDiv = document.createElement('div');
+                entryDiv.className = 'journal-entry';
+                entryDiv.innerHTML = `
+                    <div class="journal-date">${entry.date}</div>
+                    <div class="journal-text">${entry.text}</div>
+                `;
+                container.appendChild(entryDiv);
+            });
+        }
+
+        // Reset all progress
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+                taskData = { statuses: {}, notes: {}, journal: [] };
+                sessionStorage.removeItem('engineerGuideData');
+                location.reload();
+            }
+        }
+
+        // Export data
+        function exportData() {
+            const dataStr = JSON.stringify(taskData, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'engineer_guide_progress_' + new Date().toISOString().split('T')[0] + '.json';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
